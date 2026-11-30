@@ -1,0 +1,54 @@
+<style>
+/* StackOrigin shared footer v2 (self-contained, scoped, collision-proof) */
+.so-footer{background:var(--navy,#0D1B3E);padding:64px 0 32px;text-align:left}
+.so-footer *{box-sizing:border-box}
+.so-footer .sof-inner{max-width:1280px;margin:0 auto;padding:0 32px}
+.so-footer .sof-top{display:grid;grid-template-columns:210px repeat(6,1fr);gap:28px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:32px}
+.so-footer .sof-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.so-footer .sof-ic{width:28px;height:32px;position:relative;flex-shrink:0;display:block}
+.so-footer .sof-layer{position:absolute;border-radius:4px;width:24px;height:8px}
+.so-footer .sof-l1{background:var(--teal,#00C4A0);top:0;left:2px;transform:rotate(-4deg)}
+.so-footer .sof-l2{background:var(--blue,#2563EB);top:10px;left:1px;transform:rotate(-1deg)}
+.so-footer .sof-l3{background:var(--navy-light,#243B6B);top:20px;left:0;border:1px solid rgba(255,255,255,.15)}
+.so-footer .sof-logo-text{font-size:16px;font-weight:700;color:#fff}
+.so-footer .sof-logo-text span{color:var(--teal,#00C4A0)}
+.so-footer .sof-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:20px;max-width:240px}
+.so-footer .sof-socials{display:flex;gap:10px}
+.so-footer .sof-social{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s}
+.so-footer .sof-social svg{display:block}
+.so-footer .sof-social:hover{background:rgba(0,196,160,.2);color:#fff}
+.so-footer .sof-col-title{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.so-footer .sof-links{list-style:none;margin:0;padding:0;display:block}
+.so-footer .sof-links li{display:block;margin-bottom:10px}
+.so-footer .sof-links a{font-size:13px;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+.so-footer .sof-links a:hover{color:var(--teal,#00C4A0)}
+.so-footer .sof-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.so-footer .sof-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.so-footer .sof-legal{display:flex;gap:20px;flex-wrap:wrap}
+.so-footer .sof-legal a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none}
+.so-footer .sof-legal a:hover{color:rgba(255,255,255,.6)}
+@media(max-width:1024px){.so-footer .sof-top{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){.so-footer .sof-top{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="so-footer"><div class="sof-inner">
+<div class="sof-top">
+<div class="sof-brand">
+<div class="sof-logo"><div class="sof-ic"><div class="sof-layer sof-l1"></div><div class="sof-layer sof-l2"></div><div class="sof-layer sof-l3"></div></div><span class="sof-logo-text">Stack<span>Origin</span></span></div>
+<div class="sof-tagline">AI Platform for Enterprise Supply Chains. Unify planning, intelligence, execution, and visibility in one platform.</div>
+<div class="sof-socials">
+<a class="sof-social" href="https://www.linkedin.com/company/stackorigin-technologies/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.2 8h4.6v13H.2V8zm7.5 0h4.4v1.78h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 7V21h-4.6v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21H7.7V8z"/></svg></a>
+<a class="sof-social" href="https://www.instagram.com/stackorigintech/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38C1.36 2.67.95 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.12-1.38.66-.66 1.07-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.12C21.33 1.36 20.66.95 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.4-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
+</div>
+</div>
+<div><div class="sof-col-title">Platform</div><ul class="sof-links"><li><a href="platform.html#overview">Platform Overview</a></li><li><a href="platform.html#architecture">Architecture</a></li><li><a href="platform.html#ai-platform">AI Platform</a></li><li><a href="platform.html#ai-agents">AI Agents</a></li><li><a href="platform.html#security">Security</a></li><li><a href="platform.html#integrations">Integrations</a></li></ul></div>
+<div><div class="sof-col-title">Products</div><ul class="sof-links"><li><a href="stacksense.html">StackSense</a></li><li><a href="stackplan.html">StackPlan</a></li><li><a href="stackflow.html">StackFlow</a></li><li><a href="stackbase.html">StackBase</a></li><li><a href="stacktrack.html">StackTrack</a></li></ul></div>
+<div><div class="sof-col-title">WMS by ERP</div><ul class="sof-links"><li><a href="wms-for-sap-hana.html">WMS for SAP S/4HANA</a></li><li><a href="wms-for-sap-business-one.html">WMS for SAP Business One</a></li><li><a href="wms-for-oracle.html">WMS for Oracle</a></li></ul></div>
+<div><div class="sof-col-title">Industries</div><ul class="sof-links"><li><a href="industry-automotive.html">Automotive</a></li><li><a href="industry-electronics.html">Electronics</a></li><li><a href="industry-fmcg.html">FMCG</a></li><li><a href="industry-pharma.html">Pharma</a></li><li><a href="industry-food.html">Food &amp; Beverage</a></li><li><a href="industry-textile.html">Textile</a></li></ul></div>
+<div><div class="sof-col-title">Resources</div><ul class="sof-links"><li><a href="blogs.html">Blog</a></li><li><a href="blogs.html">Whitepapers</a></li><li><a href="blogs.html">Case Studies</a></li><li><a href="blogs.html">Videos</a></li><li><a href="platform.html#integrations">API Docs</a></li></ul></div>
+<div><div class="sof-col-title">Company</div><ul class="sof-links"><li><a href="company.html#about">About</a></li><li><a href="company.html#leadership">Leadership</a></li><li><a href="company.html#careers">Careers</a></li><li><a href="company.html">Partners</a></li><li><a href="blogs.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div>
+<div class="sof-bottom">
+<div class="sof-copy">© 2025 StackOrigin. All rights reserved.</div>
+<div class="sof-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a><a href="platform.html#security">Security</a></div>
+</div>
+</div></footer>

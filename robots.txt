@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Injected partials (not real pages — served standalone by mistake)
+Disallow: /navbar.html
+
+Sitemap: https://stackorigin.tech/sitemap.xml

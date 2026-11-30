@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Building the Autonomous Enterprise Supply Chain | StackOrigin</title>
+  <meta name="description" content="What it takes to move from reactive planning to an autonomous enterprise supply chain, and how AI agents make self-driving operations possible.">
+  <link rel="canonical" href="https://stackorigin.tech/autonomous-enterprise-supply-chain.html">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --navy:#0D1B3E;
+  --navy-mid:#1A2E5A;
+  --navy-light:#243B6B;
+  --teal:#00C4A0;
+  --teal-dark:#00A687;
+  --teal-light:#E0FAF5;
+  --blue:#2B6FE6;
+  --blue-light:#EEF4FF;
+  --orange:#F5A623;
+  --purple:#7C5FDB;
+  --white:#FFFFFF;
+  --off-white:#F8FAFE;
+  --gray-50:#F1F4FA;
+  --gray-100:#E2E8F4;
+  --gray-300:#94A3C0;
+  --gray-500:#5A6E8C;
+  --gray-700:#2D3C56;
+  --text-body:#3D4F6E;
+  --ink:#0b173d;
+  --muted:#667085;
+  --line:#e7eaf0;
+  --soft:#f5f7fb;
+  --accent:#3157ff;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(calc(100% - 48px),var(--max));margin:auto}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,#f7f9fd 0%,#fff 100%);padding:76px 0 72px;border-bottom:1px solid var(--line)}
+.breadcrumb{font-size:13px;color:#667085;margin-bottom:30px}
+.breadcrumb span{color:#98a2b3;margin:0 7px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--accent)}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.055em;max-width:980px;margin:0 0 28px;color:var(--navy)}
+.hero-sub{font-size:20px;line-height:1.6;color:#475467;max-width:790px;margin:0}
+.meta{display:flex;gap:26px;align-items:center;margin-top:34px;color:#667085;font-size:13px}
+.meta strong{color:#344054}
+.hero-actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:700}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-secondary{border:1px solid #d0d5dd;color:var(--ink);background:#fff}
+
+/* Article */
+.article-wrap{display:grid;grid-template-columns:220px minmax(0,760px);gap:70px;padding:72px 0}
+.toc{position:sticky;top:110px;align-self:start}
+.toc-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#98a2b3;margin-bottom:16px}
+.toc a{display:block;font-size:13px;color:#667085;padding:7px 0;line-height:1.4}
+.toc a:hover{color:var(--accent)}
+.article{min-width:0}
+.article .lead{font-size:23px;line-height:1.65;color:#344054;margin:0 0 48px}
+.article h2{font-size:34px;line-height:1.18;letter-spacing:-.03em;margin:66px 0 20px;color:var(--navy)}
+.article h3{font-size:21px;line-height:1.3;margin:34px 0 10px;color:var(--navy)}
+.article p{font-size:17px;color:#475467;margin:0 0 20px}
+.article ul{padding-left:22px;color:#475467;font-size:17px}
+.article li{margin:8px 0}
+.article strong{color:#182230}
+.pullquote{margin:42px 0;padding:28px 32px;border-left:4px solid var(--accent);background:var(--soft);font-size:25px;line-height:1.45;font-weight:650;color:var(--navy)}
+.callout{margin:38px 0;padding:28px;border:1px solid #dfe4f2;border-radius:14px;background:#fbfcff}
+.callout-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;margin-bottom:10px}
+
+/* Evolution */
+.evolution{margin:42px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--line)}
+.stage:last-child{border-bottom:0}
+.stage-num{background:var(--soft);padding:22px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#667085}
+.stage-content{padding:22px}
+.stage-content strong{display:block;color:var(--navy);font-size:18px;margin-bottom:5px}
+.stage-content span{font-size:14px;color:#667085}
+
+/* Architecture */
+.arch{margin:36px 0;background:var(--navy);border-radius:18px;padding:30px;color:#fff}
+.arch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.arch-box{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;font-size:13px}
+.arch-arrow{opacity:.55;font-size:18px}
+.arch-note{margin-top:20px;color:#b8c1dd;font-size:13px}
+
+/* Autonomy levels */
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:35px 0}
+.level{border:1px solid var(--line);border-radius:13px;padding:20px;background:#fff}
+.level-no{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.level h3{font-size:17px;margin:8px 0}
+.level p{font-size:14px;margin:0;color:#667085;line-height:1.55}
+
+/* CTA */
+.cta{margin-top:20px;background:var(--navy);border-radius:20px;padding:48px;color:#fff}
+.cta h2{color:#fff!important;margin:0 0 15px!important;font-size:34px}
+.cta p{color:#c9d1e8;max-width:650px}
+.cta .btn{margin-top:12px;background:#fff;color:var(--navy)}
+
+/* Footer */
+footer{background:#f7f8fb;border-top:1px solid var(--line);padding:42px 0;color:#667085;font-size:13px}
+.footer-row{display:flex;justify-content:space-between;gap:30px}
+.footer-brand{font-size:18px;font-weight:800;color:var(--navy)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+
+/* Responsive */
+@media(max-width:900px){
+  .menu{display:none}
+  .mobile-toggle{display:block}
+  .article-wrap{grid-template-columns:1fr;padding:50px 0}
+  .toc{display:none}
+  .levels{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .container{width:min(calc(100% - 32px),var(--max))}
+  .site-header{height:68px}
+  .hero{padding:48px 0 50px}
+  h1{font-size:42px}
+  .hero-sub{font-size:18px}
+  .meta{flex-wrap:wrap;gap:10px 18px}
+  .article .lead{font-size:20px}
+  .article h2{font-size:29px;margin-top:50px}
+  .article p,.article ul{font-size:16px}
+  .pullquote{font-size:21px;padding:22px}
+  .stage{grid-template-columns:1fr}
+  .stage-num{padding-bottom:8px}
+  .stage-content{padding-top:8px}
+  .levels{grid-template-columns:1fr}
+  .arch{padding:20px}
+  .arch-row{display:grid}
+  .arch-arrow{transform:rotate(90deg);justify-self:center}
+  .footer-row{flex-direction:column}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@800&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet"/>
+<style id="stackorigin-common-nav">
+/* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: #0D1B3E;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: none;
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: flex; align-items: center; height: 68px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; flex-shrink: 0; }
+  .nav-logo-icon { width: 32px; height: 36px; position: relative; flex-shrink: 0; }
+  .nav-logo-icon .layer { position: absolute; border-radius: 4px; width: 28px; height: 9px; }
+  .nav-logo-icon .l1 { background: var(--teal); top: 0; left: 2px; transform: rotate(-4deg); }
+  .nav-logo-icon .l2 { background: var(--blue); top: 11px; left: 1px; transform: rotate(-1deg); }
+  .nav-logo-icon .l3 { background: var(--navy-light); top: 22px; left: 0; border: 1px solid rgba(255,255,255,0.15); }
+  .nav-logo-text { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+  .nav-logo-text span { color: var(--teal); }
+
+  /* nav items */
+  .nav-links { display: flex; align-items: center; margin-right: 24px; }
+  .nav-item { position: relative; }
+  .nav-item > a {
+    display: flex; align-items: center; gap: 5px;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 14px; font-weight: 500; padding: 8px 14px;
+    border-radius: 6px; transition: all 0.2s; white-space: nowrap;
+    cursor: pointer; user-select: none; position: relative;
+  }
+  .nav-item > a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-item.open > a { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-item > a svg { transition: transform 0.2s; flex-shrink: 0; }
+  .nav-item.open > a svg { transform: rotate(180deg); }
+
+  /* active underline */
+  .nav-item > a::after {
+    content: ''; position: absolute; bottom: -1px; left: 14px; right: 14px;
+    height: 2px; background: var(--teal); border-radius: 2px;
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .nav-item.open > a::after { transform: scaleX(1); }
+
+  /* mega panel — full viewport width, fixed under nav */
+  .mega-panel {
+    display: none;
+    position: fixed; top: 68px; left: 0; right: 0;
+    background: #ffffff;
+    border-top: 2px solid var(--teal);
+    border-bottom: 1px solid var(--gray-100);
+    box-shadow: 0 20px 60px rgba(13,27,62,0.13), 0 4px 16px rgba(13,27,62,0.06);
+    z-index: 998; padding: 0;
+  }
+  .nav-item.open .mega-panel { display: block; }
+
+  /* inner layout constrained to max-width */
+  .mega-inner {
+    max-width: 1280px; margin: 0 auto; padding: 40px 48px 36px;
+    display: grid; gap: 0;
+  }
+
+  /* 3-col grid: left label col + links cols + right card */
+  .mega-body { display: flex; gap: 0; }
+
+  /* left: section intro */
+  .mega-intro {
+    width: 220px; flex-shrink: 0; padding-right: 40px;
+    border-right: 1px solid var(--gray-100);
+  }
+  .mega-intro-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+  }
+  .mega-intro-title { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.4px; }
+  .mega-intro-desc { font-size: 13px; color: var(--gray-500); line-height: 1.65; margin-bottom: 20px; }
+  .mega-intro-cta {
+    font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .mega-intro-cta:hover { color: var(--teal-dark); }
+
+  /* center: links grid */
+  .mega-links-area {
+    flex: 1; padding: 0 40px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 0 32px; align-content: start;
+  }
+  .mega-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--gray-300); margin: 0 0 8px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-100);
+    grid-column: 1 / -1;
+  }
+  .mega-section-label + .mega-section-label { margin-top: 20px; }
+  .mega-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 8px; text-decoration: none;
+    transition: background 0.15s; margin-bottom: 2px;
+  }
+  .mega-link:hover { background: var(--gray-50); }
+  .mega-link-icon {
+    width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mega-link-text { display: flex; flex-direction: column; gap: 2px; }
+  .mega-link-name { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .mega-link-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; }
+
+  /* right: featured card */
+  .mega-card {
+    width: 260px; flex-shrink: 0; padding-left: 40px;
+    border-left: 1px solid var(--gray-100);
+    display: flex; flex-direction: column;
+  }
+  .mega-card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 12px;
+  }
+  .mega-card-thumb {
+    width: 100%; height: 110px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal-light), var(--blue-light));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 32px;
+  }
+  .mega-card-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 8px; }
+  .mega-card-desc { font-size: 12px; color: var(--gray-500); line-height: 1.6; flex: 1; margin-bottom: 16px; }
+  .mega-card-cta {
+    font-size: 13px; font-weight: 600; color: var(--white); background: var(--teal);
+    text-decoration: none; padding: 9px 16px; border-radius: 7px;
+    display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+    transition: background 0.2s;
+  }
+  .mega-card-cta:hover { background: var(--teal-dark); }
+
+  .nav-cta {
+    background: var(--teal); color: var(--navy); font-weight: 700;
+    font-size: 14px; padding: 9px 20px; border-radius: 7px;
+    text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+
+  /* overlay to close on outside click */
+  .nav-overlay { display: none; position: fixed; inset: 0; z-index: 999; }
+  .nav-overlay.active { display: block; }
+
+  
+/* Mobile Hamburger */
+.hamburger{display:none;margin-left:auto;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+
+/* Mobile menu — always fixed/hidden, regardless of screen size */
+.mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1999}
+.mobile-overlay.show{display:block}
+.mobile-menu{
+  position:fixed;top:0;right:-100%;width:300px;max-width:90vw;height:100vh;
+  background:#0D1B3E;transition:right .3s cubic-bezier(.4,0,.2,1);
+  z-index:2000;display:flex;flex-direction:column;overflow-y:auto;
+}
+.mobile-menu.open{right:0}
+.mobile-menu-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);flex-shrink:0;
+}
+.mobile-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.mobile-close{font-size:22px;color:rgba(255,255,255,.7);background:none;border:none;cursor:pointer;padding:4px 8px;line-height:1}
+.mobile-close:hover{color:#fff}
+.mob-section{border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.mob-section-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;background:none;border:none;color:rgba(255,255,255,.85);
+  font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;text-align:left;
+}
+.mob-section-toggle:hover{color:#fff;background:rgba(255,255,255,.04)}
+.mob-section-toggle svg{transition:transform .2s;flex-shrink:0}
+.mob-section.open .mob-section-toggle svg{transform:rotate(180deg)}
+.mob-section-body{display:none;padding:4px 12px 12px;background:rgba(0,0,0,.15)}
+.mob-section.open .mob-section-body{display:block}
+.mob-group-label{
+  font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);padding:12px 8px 6px;
+}
+.mob-link{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 8px;border-radius:8px;text-decoration:none;transition:background .15s;
+}
+.mob-link:hover{background:rgba(255,255,255,.07)}
+.mob-link-icon{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.mob-link-text{display:flex;flex-direction:column;gap:2px}
+.mob-link-text b{font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.mob-link-text small{font-size:11px;color:rgba(255,255,255,.45);line-height:1.3}
+.mob-cta-btn{
+  display:block;margin:16px 20px 24px;flex-shrink:0;
+  background:var(--teal);color:var(--navy);font-weight:700;font-size:15px;
+  padding:14px 20px;border-radius:9px;text-decoration:none;text-align:center;
+  transition:background .2s;
+}
+.mob-cta-btn:hover{background:var(--teal-dark)}
+
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:block}
+  .nav-inner{padding:0 18px}
+}
+
+
+</style>
+<style id="stackorigin-demo-form">
+/* Book Demo form — shared StackOrigin component */
+.demo-form-section{background:#f8fafc;padding:80px 20px;border-top:1px solid #e7eaf0}
+.demo-card{max-width:980px;margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(13,27,62,.12);padding:42px}
+.demo-card h2{font-size:42px;line-height:1.15;margin:0;color:#0D1B3E;letter-spacing:-1px}
+.demo-sub{color:#6b7280;margin:8px 0 32px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.demo-grid .full{grid-column:1/-1}
+.demo-card label{display:block;font-weight:600;margin-bottom:8px;color:#243B6B}
+.demo-card input,.demo-card select{width:100%;padding:14px 16px;border:1px solid #d9e2ef;border-radius:12px;font-size:15px;background:#fff;color:#0D1B3E;font-family:inherit}
+.demo-card input:focus,.demo-card select:focus{outline:none;border-color:#00C4A0;box-shadow:0 0 0 3px rgba(0,196,160,.10)}
+.phone{display:grid;grid-template-columns:140px 1fr;gap:16px}
+.demo-btn{margin-top:28px;width:100%;padding:18px;border:none;border-radius:14px;background:#00C4A0;color:#0D1B3E;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.demo-btn:hover{background:#00A687;transform:translateY(-1px)}
+.demo-note{text-align:center;color:#6b7280;font-size:14px;margin-top:16px}
+@media(max-width:768px){.demo-form-section{padding:56px 16px}.demo-card{padding:24px}.demo-card h2{font-size:30px}.demo-grid{grid-template-columns:1fr}.phone{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     STACKORIGIN COMMON NAVBAR — navbar.html
+     To update the nav across all pages, edit only this file,
+     then re-run inject_navbar.py to push changes everywhere.
+     ============================================================ -->
+
+<!-- ── NAV CSS ── -->
+<style id="so-nav-css">
+  /* ── Variables (duplicated here so navbar works standalone) ── */
+  :root {
+    --teal:       #00C4A0;
+    --teal-dark:  #00A888;
+    --teal-light: #E0F9F5;
+    --blue:       #2B6FE6;
+    --blue-light: #EAF1FD;
+    --navy:       #0D1B3E;
+    --navy-mid:   #1A2E5A;
+    --navy-light: #243B6B;
+    --white:      #FFFFFF;
+    --gray-50:    #F8FAFE;
+    --gray-100:   #EDF1F9;
+    --gray-300:   #94A3C0;
+    --gray-500:   #5A6A8A;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: #0D1B3E;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: none;
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: flex; align-items: center; height: 68px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; flex-shrink: 0; }
+  .nav-logo-icon { width: 32px; height: 36px; position: relative; flex-shrink: 0; }
+  .nav-logo-icon .layer { position: absolute; border-radius: 4px; width: 28px; height: 9px; }
+  .nav-logo-icon .l1 { background: var(--teal); top: 0; left: 2px; transform: rotate(-4deg); }
+  .nav-logo-icon .l2 { background: var(--blue); top: 11px; left: 1px; transform: rotate(-1deg); }
+  .nav-logo-icon .l3 { background: var(--navy-light); top: 22px; left: 0; border: 1px solid rgba(255,255,255,0.15); }
+  .nav-logo-text { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+  .nav-logo-text span { color: var(--teal); }
+
+  /* nav items */
+  .nav-links { display: flex; align-items: center; margin-right: 24px; }
+  .nav-item { position: relative; }
+  .nav-item > a {
+    display: flex; align-items: center; gap: 5px;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 14px; font-weight: 500; padding: 8px 14px;
+    border-radius: 6px; transition: all 0.2s; white-space: nowrap;
+    cursor: pointer; user-select: none; position: relative;
+  }
+  .nav-item > a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-item.open > a { color: #fff; background: rgba(255,255,255,0.07); }
+  .nav-item > a svg { transition: transform 0.2s; flex-shrink: 0; }
+  .nav-item.open > a svg { transform: rotate(180deg); }
+
+  /* active underline */
+  .nav-item > a::after {
+    content: ''; position: absolute; bottom: -1px; left: 14px; right: 14px;
+    height: 2px; background: var(--teal); border-radius: 2px;
+    transform: scaleX(0); transition: transform 0.2s;
+  }
+  .nav-item.open > a::after { transform: scaleX(1); }
+
+  /* mega panel */
+  .mega-panel {
+    display: none;
+    position: fixed; top: 68px; left: 0; right: 0;
+    background: #ffffff;
+    border-top: 2px solid var(--teal);
+    border-bottom: 1px solid var(--gray-100);
+    box-shadow: 0 20px 60px rgba(13,27,62,0.13), 0 4px 16px rgba(13,27,62,0.06);
+    z-index: 998; padding: 0;
+  }
+  .nav-item.open .mega-panel { display: block !important; }
+  .mega-inner { max-width: 1280px; margin: 0 auto; padding: 40px 48px 36px; display: grid; gap: 0; }
+  .mega-body { display: flex; gap: 0; }
+  .mega-intro { width: 220px; flex-shrink: 0; padding-right: 40px; border-right: 1px solid var(--gray-100); }
+  .mega-intro-label { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  .mega-intro-title { font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.4px; }
+  .mega-intro-desc { font-size: 13px; color: var(--gray-500); line-height: 1.65; margin-bottom: 20px; }
+  .mega-intro-cta { font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .mega-intro-cta:hover { color: var(--teal-dark); }
+  .mega-links-area { flex: 1; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-content: start; }
+  .mega-section-label { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gray-300); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--gray-100); grid-column: 1 / -1; }
+  .mega-section-label + .mega-section-label { margin-top: 20px; }
+  .mega-link { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; text-decoration: none; transition: background 0.15s; margin-bottom: 2px; }
+  .mega-link:hover { background: var(--gray-50); }
+  .mega-link-icon { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .mega-link-text { display: flex; flex-direction: column; gap: 2px; }
+  .mega-link-name { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .mega-link-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; }
+  .mega-card { width: 260px; flex-shrink: 0; padding-left: 40px; border-left: 1px solid var(--gray-100); display: flex; flex-direction: column; }
+  .mega-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+  .mega-card-thumb { width: 100%; height: 110px; border-radius: 10px; background: linear-gradient(135deg, var(--teal-light), var(--blue-light)); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 32px; }
+  .mega-card-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 8px; }
+  .mega-card-desc { font-size: 12px; color: var(--gray-500); line-height: 1.6; flex: 1; margin-bottom: 16px; }
+  .mega-card-cta { font-size: 13px; font-weight: 600; color: var(--white); background: var(--teal); text-decoration: none; padding: 9px 16px; border-radius: 7px; display: inline-flex; align-items: center; gap: 6px; width: fit-content; transition: background 0.2s; }
+  .mega-card-cta:hover { background: var(--teal-dark); }
+
+  .nav-cta {
+    background: var(--teal); color: var(--navy); font-weight: 700;
+    font-size: 14px; padding: 9px 20px; border-radius: 7px;
+    text-decoration: none; transition: background 0.2s; white-space: nowrap; flex-shrink: 0;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+
+  .nav-overlay { display: none; position: fixed; inset: 0; z-index: 999; }
+  .nav-overlay.active { display: block; }
+
+  /* ── Mobile ── */
+  .hamburger{display:none;margin-left:auto;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+  .mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1999}
+  .mobile-overlay.show{display:block}
+  .mobile-menu{
+    position:fixed;top:0;right:-100%;width:300px;max-width:90vw;height:100vh;
+    background:#0D1B3E;transition:right .3s cubic-bezier(.4,0,.2,1);
+    z-index:2000;display:flex;flex-direction:column;overflow-y:auto;
+  }
+  .mobile-menu.open{right:0}
+  .mobile-menu-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);flex-shrink:0}
+  .mobile-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+  .mobile-close{font-size:22px;color:rgba(255,255,255,.7);background:none;border:none;cursor:pointer;padding:4px 8px;line-height:1}
+  .mobile-close:hover{color:#fff}
+  .mob-section{border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+  .mob-section-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:none;border:none;color:rgba(255,255,255,.85);font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;text-align:left;}
+  .mob-section-toggle:hover{color:#fff;background:rgba(255,255,255,.04)}
+  .mob-section-toggle svg{transition:transform .2s;flex-shrink:0}
+  .mob-section.open .mob-section-toggle svg{transform:rotate(180deg)}
+  .mob-section-body{display:none;padding:4px 12px 12px;background:rgba(0,0,0,.15)}
+  .mob-section.open .mob-section-body{display:block}
+  .mob-group-label{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.35);padding:12px 8px 6px;}
+  .mob-link{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:8px;text-decoration:none;transition:background .15s;}
+  .mob-link:hover{background:rgba(255,255,255,.07)}
+  .mob-link-icon{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .mob-link-text{display:flex;flex-direction:column;gap:2px}
+  .mob-link-text b{font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+  .mob-link-text small{font-size:11px;color:rgba(255,255,255,.45);line-height:1.3}
+  .mob-cta-btn{display:block;margin:16px 20px 24px;flex-shrink:0;background:var(--teal);color:var(--navy);font-weight:700;font-size:15px;padding:14px 20px;border-radius:9px;text-decoration:none;text-align:center;transition:background .2s;}
+  .mob-cta-btn:hover{background:var(--teal-dark)}
+
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:block}
+    .nav-inner{padding:0 18px}
+  }
+</style>
+
+<!-- ── DESKTOP NAV ── -->
+<div id="navOverlay" class="nav-overlay"></div>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="layer l3"></div>
+      </div>
+      <span class="nav-logo-text">Stack<span>Origin</span></span>
+    </a>
+    <div class="nav-links">
+
+      <!-- PLATFORM -->
+      <div class="nav-item" data-menu="platform">
+        <a href="platform.html">Platform <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+        <div class="mega-panel"><div class="mega-inner"><div class="mega-body">
+          <div class="mega-intro">
+            <div class="mega-intro-label">Platform</div>
+            <div class="mega-intro-title">The AI Platform for Enterprise Supply Chains</div>
+            <div class="mega-intro-desc">One unified platform connecting planning, execution, intelligence, and visibility across your entire supply chain.</div>
+            <a class="mega-intro-cta" href="platform.html#overview">Platform overview →</a>
+          </div>
+          <div class="mega-links-area">
+            <div class="mega-section-label">Core Platform</div>
+            <a class="mega-link" href="platform.html#overview">
+              <div class="mega-link-icon" style="background:rgba(0,196,160,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect fill="#00C4A0" height="8" rx="2" width="8" x="3" y="3"></rect><rect fill="#00C4A0" height="8" opacity=".5" rx="2" width="8" x="13" y="3"></rect><rect fill="#00C4A0" height="8" opacity=".5" rx="2" width="8" x="3" y="13"></rect><rect fill="#00C4A0" height="8" opacity=".3" rx="2" width="8" x="13" y="13"></rect></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">Platform Overview</span><span class="mega-link-desc">One unified AI platform for supply chains</span></div>
+            </a>
+            <a class="mega-link" href="platform.html#ai-platform">
+              <div class="mega-link-icon" style="background:rgba(43,111,230,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="9" stroke="#2B6FE6" stroke-width="2"></circle><path d="M8 12l3 3 5-5" stroke="#2B6FE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">AI Platform</span><span class="mega-link-desc">Agents, predictions and decision intelligence</span></div>
+            </a>
+            <a class="mega-link" href="platform.html#architecture">
+              <div class="mega-link-icon" style="background:rgba(124,95,219,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7C5FDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">Architecture</span><span class="mega-link-desc">How the platform layers connect</span></div>
+            </a>
+            <div class="mega-section-label">Enterprise</div>
+            <a class="mega-link" href="platform.html#security">
+              <div class="mega-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="11" rx="2" stroke="#F5A623" stroke-width="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0110 0v4" stroke="#F5A623" stroke-linecap="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">Security &amp; Compliance</span><span class="mega-link-desc">SOC 2, ISO 27001, GDPR, SSO</span></div>
+            </a>
+            <a class="mega-link" href="platform.html#integrations">
+              <div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M4 6h16M4 12h16M4 18h16" stroke="#00C4A0" stroke-linecap="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">Integrations</span><span class="mega-link-desc">SAP, Oracle, Microsoft, AWS and more</span></div>
+            </a>
+            <a class="mega-link" href="platform.html#ai-agents">
+              <div class="mega-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="4" stroke="#7C5FDB" stroke-width="2"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#7C5FDB" stroke-linecap="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">AI Agents</span><span class="mega-link-desc">Autonomous agents across the supply chain</span></div>
+            </a>
+          </div>
+          <div class="mega-card">
+            <div class="mega-card-label">New</div>
+            <div class="mega-card-thumb">🤖</div>
+            <div class="mega-card-title">AI Agents for Supply Chain</div>
+            <div class="mega-card-desc">Autonomous agents that monitor, decide, and act without manual intervention.</div>
+            <a class="mega-card-cta" href="platform.html#ai-agents">Learn more →</a>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="nav-item" data-menu="products">
+        <a href="platform.html">Products <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+        <div class="mega-panel"><div class="mega-inner"><div class="mega-body">
+          <div class="mega-intro">
+            <div class="mega-intro-label">Products</div>
+            <div class="mega-intro-title">Five intelligent products. One platform.</div>
+            <div class="mega-intro-desc">Each product is powerful on its own. Together they form an unmatched enterprise supply chain intelligence platform.</div>
+            <a class="mega-intro-cta" href="platform.html">View all products →</a>
+          </div>
+          <div class="mega-links-area">
+            <div class="mega-section-label">Product Suite</div>
+            <a class="mega-link" href="stackplan.html">
+              <div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polyline points="4,17 9,12 13,15 20,7" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline><circle cx="20" cy="7" fill="#00C4A0" r="2"></circle></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">StackPlan</span><span class="mega-link-desc">Demand forecast &amp; inventory intelligence</span></div>
+            </a>
+            <a class="mega-link" href="stacksense.html">
+              <div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="4" stroke="#00C4A0" stroke-width="2"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#00C4A0" stroke-linecap="round" stroke-width="2"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">StackSense</span><span class="mega-link-desc">Autonomous &amp; predictive AI intelligence</span></div>
+            </a>
+            <a class="mega-link" href="stackflow.html">
+              <div class="mega-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="5" cy="7" fill="none" r="2" stroke="#2B6FE6" stroke-width="1.5"></circle><circle cx="19" cy="7" fill="none" r="2" stroke="#2B6FE6" stroke-width="1.5"></circle><circle cx="5" cy="17" fill="none" r="2" stroke="#2B6FE6" stroke-width="1.5"></circle><line stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5" x1="7" x2="17" y1="7" y2="7"></line><path d="M7 17 Q14 17 17 12" fill="none" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"></path></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">StackFlow</span><span class="mega-link-desc">SCM orchestration &amp; workflow automation</span></div>
+            </a>
+            <a class="mega-link" href="stackbase.html">
+              <div class="mega-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polygon fill="none" points="12,2 20,6.5 20,15.5 12,20 4,15.5 4,6.5" stroke="#7C5FDB" stroke-width="1.5"></polygon><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="9.5" y="9.5"></rect><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="12.5" y="9.5"></rect><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="9.5" y="12.5"></rect><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="12.5" y="12.5"></rect></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">StackBase</span><span class="mega-link-desc">Inventory &amp; warehouse management</span></div>
+            </a>
+            <a class="mega-link" href="stacktrack.html">
+              <div class="mega-link-icon" style="background:rgba(245,166,35,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2C9.2 2 7 4.2 7 7c0 3.5 5 9 5 9s5-5.5 5-9c0-2.8-2.2-5-5-5z" fill="#F5A623"></path><circle cx="12" cy="7" fill="white" r="1.5"></circle></svg></div>
+              <div class="mega-link-text"><span class="mega-link-name">StackTrack</span><span class="mega-link-desc">Real-time visibility &amp; traceability</span></div>
+            </a>
+          </div>
+          <div class="mega-card">
+            <div class="mega-card-label">Featured Product</div>
+            <div class="mega-card-thumb">📦</div>
+            <div class="mega-card-title">Five products. One intelligent platform.</div>
+            <div class="mega-card-desc">Each product is powerful standalone. Together they form an unmatched enterprise supply chain platform.</div>
+            <a class="mega-card-cta" href="platform.html">View all products →</a>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- INDUSTRIES -->
+      <div class="nav-item" data-menu="industries">
+        <a href="index.html#industries">Industries <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+        <div class="mega-panel"><div class="mega-inner"><div class="mega-body">
+          <div class="mega-intro">
+            <div class="mega-intro-label">Industries</div>
+            <div class="mega-intro-title">Deep domain expertise, not generic software.</div>
+            <div class="mega-intro-desc">AI models trained on industry-specific patterns, workflows, and supply chain dynamics.</div>
+            <a class="mega-intro-cta" href="index.html#industries">All industries →</a>
+          </div>
+          <div class="mega-links-area">
+            <div class="mega-section-label">Industries</div>
+            <a class="mega-link" href="industry-automotive.html"><div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="8" stroke="#00C4A0" stroke-width="1.5" width="4" x="2" y="14"></rect><rect height="14" stroke="#00C4A0" stroke-width="1.5" width="4" x="10" y="8"></rect><rect height="18" stroke="#00C4A0" stroke-width="1.5" width="4" x="18" y="4"></rect></svg></div><div class="mega-link-text"><span class="mega-link-name">Automotive</span><span class="mega-link-desc">Multi-tier supply chain orchestration</span></div></a>
+            <a class="mega-link" href="industry-electronics.html"><div class="mega-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="14" rx="2" stroke="#2B6FE6" stroke-width="1.5" width="20" x="2" y="7"></rect><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="#2B6FE6" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Electronics</span><span class="mega-link-desc">Component traceability &amp; supplier risk</span></div></a>
+            <a class="mega-link" href="industry-fmcg.html"><div class="mega-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#7C5FDB" stroke-width="1.5"></path><path d="M16 3l-4 4-4-4" stroke="#7C5FDB" stroke-linecap="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">FMCG</span><span class="mega-link-desc">High-velocity demand planning</span></div></a>
+            <a class="mega-link" href="industry-pharma.html"><div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2a7 7 0 100 14A7 7 0 0012 2z" stroke="#00C4A0" stroke-width="1.5"></path><path d="M12 8v4l3 2" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Pharmaceuticals</span><span class="mega-link-desc">Cold chain &amp; compliance traceability</span></div></a>
+            <a class="mega-link" href="industry-food.html"><div class="mega-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#F5A623" stroke-width="1.5"></path><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#F5A623" stroke-linecap="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Food &amp; Beverage</span><span class="mega-link-desc">Freshness-aware planning &amp; traceability</span></div></a>
+            <a class="mega-link" href="industry-textile.html"><div class="mega-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M20.38 8.57l-1.23 1.85a8 8 0 01-.22 7.58H5.07A8 8 0 0115.58 6.85l1.85-1.23A10 10 0 0121 17a1 1 0 01-1 1H4a1 1 0 01-1-1 10 10 0 014.57-8.38" stroke="#2B6FE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Textile &amp; Apparel</span><span class="mega-link-desc">Season-aware planning &amp; supplier collab</span></div></a>
+          </div>
+          <div class="mega-card">
+            <div class="mega-card-label">Industries</div>
+            <div class="mega-card-thumb">🌍</div>
+            <div class="mega-card-title">9 industries. One platform.</div>
+            <div class="mega-card-desc">Purpose-built workflows and AI models for every major supply chain vertical.</div>
+            <a class="mega-card-cta" href="index.html#industries">Explore all industries →</a>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- RESOURCES -->
+      <div class="nav-item" data-menu="resources">
+        <a href="blogs.html">Resources <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+        <div class="mega-panel"><div class="mega-inner"><div class="mega-body">
+          <div class="mega-intro">
+            <div class="mega-intro-label">Resources</div>
+            <div class="mega-intro-title">Learn from the best in supply chain AI.</div>
+            <div class="mega-intro-desc">Whitepapers, case studies, videos, and developer documentation from the StackOrigin team.</div>
+            <a class="mega-intro-cta" href="blogs.html">View all resources →</a>
+          </div>
+          <div class="mega-links-area">
+            <div class="mega-section-label">Learn</div>
+            <a class="mega-link" href="blogs.html"><div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="#00C4A0" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Whitepapers</span><span class="mega-link-desc">In-depth research and analysis</span></div></a>
+            <a class="mega-link" href="blogs.html"><div class="mega-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#2B6FE6" stroke-width="1.5"></path><polyline points="14,2 14,8 20,8" stroke="#2B6FE6" stroke-width="1.5"></polyline></svg></div><div class="mega-link-text"><span class="mega-link-name">Case Studies</span><span class="mega-link-desc">Real outcomes from enterprise deployments</span></div></a>
+            <div class="mega-section-label">Explore</div>
+            <a class="mega-link" href="blogs.html"><div class="mega-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 20h9" stroke="#7C5FDB" stroke-linecap="round" stroke-width="1.5"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke="#7C5FDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Blog</span><span class="mega-link-desc">Insights on AI and supply chain</span></div></a>
+            <a class="mega-link" href="blogs.html"><div class="mega-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polygon fill="#F5A623" points="23,7 16,12 23,17"></polygon><rect height="14" rx="2" stroke="#F5A623" stroke-width="1.5" width="15" x="1" y="5"></rect></svg></div><div class="mega-link-text"><span class="mega-link-name">Videos &amp; Webinars</span><span class="mega-link-desc">Product demos and expert sessions</span></div></a>
+            <a class="mega-link" href="platform.html#integrations"><div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M16 18l6-6-6-6" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M8 6l-6 6 6 6" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">API Documentation</span><span class="mega-link-desc">Developer guides and references</span></div></a>
+          </div>
+          <div class="mega-card">
+            <div class="mega-card-label">Featured Report</div>
+            <div class="mega-card-thumb">📊</div>
+            <div class="mega-card-title">State of AI in Supply Chain 2025</div>
+            <div class="mega-card-desc">How leading enterprises are deploying AI to gain competitive advantage.</div>
+            <a class="mega-card-cta" href="blogs.html">Download report →</a>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- COMPANY -->
+      <div class="nav-item" data-menu="company">
+        <a href="company.html">Company <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+        <div class="mega-panel"><div class="mega-inner"><div class="mega-body">
+          <div class="mega-intro">
+            <div class="mega-intro-label">Company</div>
+            <div class="mega-intro-title">Reimagining enterprise supply chains with AI.</div>
+            <div class="mega-intro-desc">We're a team of supply chain experts and AI engineers building the platform the industry has needed for a decade.</div>
+            <a class="mega-intro-cta" href="company.html#about">About StackOrigin →</a>
+          </div>
+          <div class="mega-links-area" style="grid-template-columns: 1fr;">
+            <div class="mega-section-label">Company</div>
+            <a class="mega-link" href="company.html#about"><div class="mega-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="8" r="4" stroke="#00C4A0" stroke-width="1.5"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">About StackOrigin</span><span class="mega-link-desc">Our mission and vision</span></div></a>
+            <a class="mega-link" href="company.html#leadership"><div class="mega-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"></path><circle cx="9" cy="7" r="4" stroke="#2B6FE6" stroke-width="1.5"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Leadership</span><span class="mega-link-desc">Meet the team behind StackOrigin</span></div></a>
+            <a class="mega-link" href="company.html#careers"><div class="mega-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="14" rx="2" stroke="#7C5FDB" stroke-width="1.5" width="20" x="2" y="7"></rect><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="#7C5FDB" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Careers</span><span class="mega-link-desc">Join us and build the future</span></div></a>
+            <a class="mega-link" href="contact.html"><div class="mega-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#F5A623" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div><div class="mega-link-text"><span class="mega-link-name">Contact</span><span class="mega-link-desc">Talk to our team</span></div></a>
+          </div>
+          <div class="mega-card">
+            <div class="mega-card-label">We're hiring</div>
+            <div class="mega-card-thumb">🚀</div>
+            <div class="mega-card-title">Build the future of supply chain AI.</div>
+            <div class="mega-card-desc">Join a team reimagining how enterprises run their supply chains globally.</div>
+            <a class="mega-card-cta" href="company.html#careers">View open roles →</a>
+          </div>
+        </div></div></div>
+      </div>
+
+    </div><!-- /.nav-links -->
+    <button aria-label="Menu" class="hamburger" id="hamburgerBtn">☰</button>
+    <a class="nav-cta" href="#book-demo">Book Demo</a>
+  </div><!-- /.nav-inner -->
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <a class="mobile-logo" href="index.html">
+      <div class="nav-logo-icon" style="width:24px;height:28px">
+        <div class="layer l1" style="width:21px;height:7px"></div>
+        <div class="layer l2" style="width:21px;height:7px;top:8px"></div>
+        <div class="layer l3" style="width:21px;height:7px;top:16px"></div>
+      </div>
+      <span class="nav-logo-text" style="font-size:16px">Stack<span>Origin</span></span>
+    </a>
+    <button class="mobile-close" onclick="closeMobileMenu()">✕</button>
+  </div>
+
+  <!-- Platform -->
+  <div class="mob-section">
+    <button class="mob-section-toggle" onclick="toggleMobSection(this)">
+      Platform <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+    </button>
+    <div class="mob-section-body">
+      <div class="mob-group-label">Core Platform</div>
+      <a class="mob-link" href="platform.html#overview"><span class="mob-link-icon" style="background:rgba(0,196,160,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect fill="#00C4A0" height="8" rx="2" width="8" x="3" y="3"/><rect fill="#00C4A0" height="8" opacity=".5" rx="2" width="8" x="13" y="3"/><rect fill="#00C4A0" height="8" opacity=".5" rx="2" width="8" x="3" y="13"/><rect fill="#00C4A0" height="8" opacity=".3" rx="2" width="8" x="13" y="13"/></svg></span><span class="mob-link-text"><b>Platform Overview</b><small>One unified AI platform for supply chains</small></span></a>
+      <a class="mob-link" href="platform.html#ai-platform"><span class="mob-link-icon" style="background:rgba(43,111,230,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="9" stroke="#2B6FE6" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#2B6FE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>AI Platform</b><small>Agents, predictions and decision intelligence</small></span></a>
+      <a class="mob-link" href="platform.html#architecture"><span class="mob-link-icon" style="background:rgba(124,95,219,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7C5FDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>Architecture</b><small>How the platform layers connect</small></span></a>
+      <div class="mob-group-label">Enterprise</div>
+      <a class="mob-link" href="platform.html#security"><span class="mob-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="11" rx="2" stroke="#F5A623" stroke-width="2" width="18" x="3" y="11"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#F5A623" stroke-linecap="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>Security &amp; Compliance</b><small>SOC 2, ISO 27001, GDPR, SSO</small></span></a>
+      <a class="mob-link" href="platform.html#integrations"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M4 6h16M4 12h16M4 18h16" stroke="#00C4A0" stroke-linecap="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>Integrations</b><small>SAP, Oracle, Microsoft, AWS and more</small></span></a>
+      <a class="mob-link" href="platform.html#ai-agents"><span class="mob-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="4" stroke="#7C5FDB" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#7C5FDB" stroke-linecap="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>AI Agents</b><small>Autonomous agents across the supply chain</small></span></a>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <div class="mob-section">
+    <button class="mob-section-toggle" onclick="toggleMobSection(this)">
+      Products <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+    </button>
+    <div class="mob-section-body">
+      <div class="mob-group-label">Product Suite</div>
+      <a class="mob-link" href="stackplan.html"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polyline points="4,17 9,12 13,15 20,7" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><circle cx="20" cy="7" fill="#00C4A0" r="2"/></svg></span><span class="mob-link-text"><b>StackPlan</b><small>Demand forecast &amp; inventory intelligence</small></span></a>
+      <a class="mob-link" href="stacksense.html"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="4" stroke="#00C4A0" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#00C4A0" stroke-linecap="round" stroke-width="2"/></svg></span><span class="mob-link-text"><b>StackSense</b><small>Autonomous &amp; predictive AI intelligence</small></span></a>
+      <a class="mob-link" href="stackflow.html"><span class="mob-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="5" cy="7" r="2" stroke="#2B6FE6" stroke-width="1.5"/><circle cx="19" cy="7" r="2" stroke="#2B6FE6" stroke-width="1.5"/><circle cx="5" cy="17" r="2" stroke="#2B6FE6" stroke-width="1.5"/><line stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5" x1="7" x2="17" y1="7" y2="7"/><path d="M7 17 Q14 17 17 12" fill="none" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>StackFlow</b><small>SCM orchestration &amp; workflow automation</small></span></a>
+      <a class="mob-link" href="stackbase.html"><span class="mob-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polygon fill="none" points="12,2 20,6.5 20,15.5 12,20 4,15.5 4,6.5" stroke="#7C5FDB" stroke-width="1.5"/><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="9.5" y="9.5"/><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="12.5" y="9.5"/><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="9.5" y="12.5"/><rect fill="#7C5FDB" height="2" rx=".3" width="2" x="12.5" y="12.5"/></svg></span><span class="mob-link-text"><b>StackBase</b><small>Inventory &amp; warehouse management</small></span></a>
+      <a class="mob-link" href="stacktrack.html"><span class="mob-link-icon" style="background:rgba(245,166,35,0.15)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2C9.2 2 7 4.2 7 7c0 3.5 5 9 5 9s5-5.5 5-9c0-2.8-2.2-5-5-5z" fill="#F5A623"/><circle cx="12" cy="7" fill="white" r="1.5"/></svg></span><span class="mob-link-text"><b>StackTrack</b><small>Real-time visibility &amp; traceability</small></span></a>
+    </div>
+  </div>
+
+  <!-- Industries -->
+  <div class="mob-section">
+    <button class="mob-section-toggle" onclick="toggleMobSection(this)">
+      Industries <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+    </button>
+    <div class="mob-section-body">
+      <div class="mob-group-label">Industries</div>
+      <a class="mob-link" href="industry-automotive.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="8" stroke="#00C4A0" stroke-width="1.5" width="4" x="2" y="14"/><rect height="14" stroke="#00C4A0" stroke-width="1.5" width="4" x="10" y="8"/><rect height="18" stroke="#00C4A0" stroke-width="1.5" width="4" x="18" y="4"/></svg></span><span class="mob-link-text"><b>Automotive</b><small>Multi-tier supply chain orchestration</small></span></a>
+      <a class="mob-link" href="industry-electronics.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="14" rx="2" stroke="#2B6FE6" stroke-width="1.5" width="20" x="2" y="7"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="#2B6FE6" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Electronics</b><small>Component traceability &amp; supplier risk</small></span></a>
+      <a class="mob-link" href="industry-fmcg.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" stroke="#7C5FDB" stroke-width="1.5"/><path d="M16 3l-4 4-4-4" stroke="#7C5FDB" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>FMCG</b><small>High-velocity demand planning</small></span></a>
+      <a class="mob-link" href="industry-pharma.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 2a7 7 0 100 14A7 7 0 0012 2z" stroke="#00C4A0" stroke-width="1.5"/><path d="M12 8v4l3 2" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Pharmaceuticals</b><small>Cold chain &amp; compliance traceability</small></span></a>
+      <a class="mob-link" href="industry-food.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10" stroke="#F5A623" stroke-width="1.5"/><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#F5A623" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Food &amp; Beverage</b><small>Freshness-aware planning &amp; traceability</small></span></a>
+      <a class="mob-link" href="industry-textile.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M20.38 8.57l-1.23 1.85a8 8 0 01-.22 7.58H5.07A8 8 0 0115.58 6.85l1.85-1.23A10 10 0 0121 17a1 1 0 01-1 1H4a1 1 0 01-1-1 10 10 0 014.57-8.38" stroke="#2B6FE6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Textile &amp; Apparel</b><small>Season-aware planning &amp; supplier collab</small></span></a>
+    </div>
+  </div>
+
+  <!-- Resources -->
+  <div class="mob-section">
+    <button class="mob-section-toggle" onclick="toggleMobSection(this)">
+      Resources <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+    </button>
+    <div class="mob-section-body">
+      <div class="mob-group-label">Learn</div>
+      <a class="mob-link" href="blogs.html"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="#00C4A0" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Whitepapers</b><small>In-depth research and analysis</small></span></a>
+      <a class="mob-link" href="blogs.html"><span class="mob-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#2B6FE6" stroke-width="1.5"/><polyline points="14,2 14,8 20,8" stroke="#2B6FE6" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Case Studies</b><small>Real outcomes from enterprise deployments</small></span></a>
+      <div class="mob-group-label">Explore</div>
+      <a class="mob-link" href="blogs.html"><span class="mob-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M12 20h9" stroke="#7C5FDB" stroke-linecap="round" stroke-width="1.5"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" stroke="#7C5FDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Blog</b><small>Insights on AI and supply chain</small></span></a>
+      <a class="mob-link" href="blogs.html"><span class="mob-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><polygon fill="#F5A623" points="23,7 16,12 23,17"/><rect height="14" rx="2" stroke="#F5A623" stroke-width="1.5" width="15" x="1" y="5"/></svg></span><span class="mob-link-text"><b>Videos &amp; Webinars</b><small>Product demos and expert sessions</small></span></a>
+      <a class="mob-link" href="platform.html#integrations"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M16 18l6-6-6-6" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8 6l-6 6 6 6" stroke="#00C4A0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>API Documentation</b><small>Developer guides and references</small></span></a>
+    </div>
+  </div>
+
+  <!-- Company -->
+  <div class="mob-section">
+    <button class="mob-section-toggle" onclick="toggleMobSection(this)">
+      Company <svg fill="none" height="12" viewbox="0 0 12 12" width="12"><path d="M2 4l4 4 4-4" stroke="#94A3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+    </button>
+    <div class="mob-section-body">
+      <div class="mob-group-label">Company</div>
+      <a class="mob-link" href="company.html#about" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(0,196,160,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><circle cx="12" cy="8" r="4" stroke="#00C4A0" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#00C4A0" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>About StackOrigin</b><small>Our mission and vision</small></span></a>
+      <a class="mob-link" href="company.html#leadership" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(43,111,230,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"/><circle cx="9" cy="7" r="4" stroke="#2B6FE6" stroke-width="1.5"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#2B6FE6" stroke-linecap="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Leadership</b><small>Meet the team behind StackOrigin</small></span></a>
+      <a class="mob-link" href="company.html#careers" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(124,95,219,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><rect height="14" rx="2" stroke="#7C5FDB" stroke-width="1.5" width="20" x="2" y="7"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="#7C5FDB" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Careers</b><small>Join us and build the future</small></span></a>
+      <a class="mob-link" href="contact.html" onclick="closeMobileMenu()"><span class="mob-link-icon" style="background:rgba(245,166,35,0.12)"><svg fill="none" height="14" viewbox="0 0 24 24" width="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#F5A623" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span><span class="mob-link-text"><b>Contact</b><small>Talk to our team</small></span></a>
+    </div>
+  </div>
+
+  <a class="mob-cta-btn" href="#book-demo" onclick="closeMobileMenu()">Book a Demo →</a>
+</div>
+
+<!-- ── NAV JAVASCRIPT ── -->
+<script>
+// ─── MEGA MENU ───
+(function() {
+  var navItems = document.querySelectorAll('.nav-item');
+  var overlay = document.getElementById('navOverlay');
+  function closeAll() {
+    navItems.forEach(function(i) { i.classList.remove('open'); });
+    overlay.classList.remove('active');
+  }
+  navItems.forEach(function(item) {
+    var trigger = item.querySelector('a');
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      var isOpen = item.classList.contains('open');
+      closeAll();
+      if (!isOpen) {
+        item.classList.add('open');
+        overlay.classList.add('active');
+      }
+    });
+  });
+  overlay.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeAll();
+  });
+})();
+
+// ─── MOBILE MENU ───
+function openMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.getElementById('mobileOverlay').classList.add('show');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('show');
+}
+function toggleMobSection(btn) {
+  var section = btn.closest('.mob-section');
+  var isOpen = section.classList.contains('open');
+  document.querySelectorAll('.mob-section.open').forEach(function(s) { s.classList.remove('open'); });
+  if (!isOpen) { section.classList.add('open'); }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('hamburgerBtn');
+  if (btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openMobileMenu();
+    });
+  }
+});
+</script>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="https://stackorigin.tech/">Home</a><span>/</span><a href="#resources">Resources</a><span>/</span>Blog</div>
+    <div class="eyebrow">Enterprise Supply Chain Intelligence</div>
+    <h1>From Supply Chain Visibility to Autonomous Execution: The Next Enterprise Operating Model</h1>
+    <p class="hero-sub">Why the next generation of enterprise supply chains will move beyond dashboards and disconnected systems toward connected intelligence, orchestration and autonomous execution.</p>
+    <div class="meta">
+      <span>By <strong>StackOrigin</strong></span>
+      <span>•</span>
+      <span>Enterprise Supply Chain</span>
+      <span>•</span>
+      <span>12 min read</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://stackorigin.tech/">Explore StackOrigin →</a>
+      <a class="btn btn-secondary" href="#article">Read the article</a>
+    </div>
+  </div>
+</section>
+
+<section id="article" class="container article-wrap">
+  <aside class="toc">
+    <div class="toc-label">In this article</div>
+    <a href="#visibility">Visibility is no longer enough</a>
+    <a href="#evolution">The five-stage evolution</a>
+    <a href="#silos">Why enterprises operate in silos</a>
+    <a href="#control-towers">Beyond dashboards & control towers</a>
+    <a href="#orchestration">From alerts to actions</a>
+    <a href="#digital-thread">Connecting the supply chain</a>
+    <a href="#ai">AI-driven decisions</a>
+    <a href="#exceptions">Exception-based operations</a>
+    <a href="#governance">Human-in-the-loop governance</a>
+    <a href="#architecture">The new architecture</a>
+    <a href="#stackorigin">Where StackOrigin fits</a>
+  </aside>
+
+  <article class="article">
+    <p class="lead" id="visibility">Most large enterprises have invested heavily in supply-chain digitalisation. ERP manages transactions. WMS manages warehouses. TMS manages transportation. MES manages production. Procurement platforms manage suppliers. Planning systems manage demand.</p>
+
+    <p>Yet the enterprise supply chain can remain fragmented.</p>
+
+    <p>A supply-chain leader may have access to thousands of data points, dashboards and reports while still struggling to answer basic operational questions: Which customer orders are at risk? Which material shortage will affect production next? Which supplier delay requires immediate intervention? Where is excess inventory accumulating? What should the organisation do when demand changes suddenly?</p>
+
+    <div class="pullquote">The problem is no longer a lack of data. The problem is the inability to connect data, decisions and execution.</div>
+
+    <h2 id="evolution">The evolution of the enterprise supply chain</h2>
+    <p>The modern enterprise supply chain is moving through five distinct stages — from systems that record transactions to systems that can understand context, coordinate decisions and execute within defined boundaries.</p>
+
+    <div class="evolution">
+      <div class="stage">
+        <div class="stage-num">Stage 01</div>
+        <div class="stage-content"><strong>Systems of Record</strong><span>ERP + WMS + TMS + MES + Procurement. Each system manages a specific business process, but information remains distributed across applications.</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">Stage 02</div>
+        <div class="stage-content"><strong>Supply Chain Visibility</strong><span>Dashboards, BI platforms, control towers and real-time tracking make the operating environment visible.</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">Stage 03</div>
+        <div class="stage-content"><strong>Supply Chain Intelligence</strong><span>AI and analytics introduce prediction, risk detection, anomaly detection and decision support.</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">Stage 04</div>
+        <div class="stage-content"><strong>Supply Chain Orchestration</strong><span>Intelligence connects directly to operational workflows: detect → understand → recommend → approve → execute → verify.</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">Stage 05</div>
+        <div class="stage-content"><strong>Autonomous Execution</strong><span>The supply chain can sense, reason, decide, act and learn — with humans involved where judgment, policy or risk requires intervention.</span></div>
+      </div>
+    </div>
+
+    <h2 id="silos">Why enterprise supply chains still operate in silos</h2>
+    <p>The modern enterprise supply chain is rarely a single system. It is an ecosystem of applications, teams, suppliers, facilities and processes.</p>
+    <p>Supplier activity may exist inside procurement. A resulting material shortage may appear inside ERP. The production impact may appear inside MES. The inventory impact may appear inside WMS. The customer impact may appear inside order management.</p>
+    <p><strong>The enterprise has the information — but not necessarily the connected context.</strong></p>
+
+    <h2 id="control-towers">Why dashboards and control towers are not enough</h2>
+    <p>Control towers were an important step forward. They gave executives a consolidated view of supply-chain performance.</p>
+    <p>But most control towers remain primarily observational. They can tell you that an order is at risk. The harder questions remain:</p>
+    <ul>
+      <li>Why is it at risk?</li>
+      <li>Which dependency caused the risk?</li>
+      <li>What alternatives exist?</li>
+      <li>Which inventory can be reallocated?</li>
+      <li>Can another warehouse fulfil the order?</li>
+      <li>Can another supplier cover the shortage?</li>
+      <li>What is the financial and customer impact?</li>
+      <li>Who should approve the decision?</li>
+      <li>What action should happen next?</li>
+    </ul>
+    <p>This creates the last-mile problem of supply-chain intelligence: <strong>the system detects the problem, but people coordinate the response.</strong></p>
+
+    <h2 id="orchestration">From alerts to actions</h2>
+    <p>The next generation of supply-chain platforms must move beyond alerts.</p>
+    <p>Consider a supplier whose delivery is delayed by five days. A traditional process might require a planner to investigate inventory, production requirements and customer commitments, contact procurement, assess alternatives, involve logistics and seek approval.</p>
+    <p>An orchestrated approach evaluates those dependencies continuously and can surface a recommended response such as:</p>
+
+    <div class="callout">
+      <div class="callout-title">Example recommendation</div>
+      <strong>Expedite 2,000 units from an alternative supplier, reallocate 500 units from another warehouse and prioritise the affected customer order group.</strong>
+      <p style="margin:12px 0 0;font-size:14px">The responsible manager receives the recommendation with its operational and business impact, then approves or adjusts the action.</p>
+    </div>
+
+    <p>This is the difference between <strong>visibility and orchestration</strong>.</p>
+
+    <h2 id="digital-thread">Connecting the entire supply chain</h2>
+    <p>Autonomous execution requires more than connecting applications. It requires connecting business context.</p>
+    <p>The enterprise needs to understand the relationships between:</p>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-box">Material</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Supplier</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Purchase Order</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Shipment</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Warehouse</div>
+      </div>
+      <div class="arch-row" style="margin-top:12px">
+        <div class="arch-box">Inventory</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Production</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Customer Order</div><div class="arch-arrow">→</div>
+        <div class="arch-box">Delivery</div>
+      </div>
+      <div class="arch-note">A continuous digital thread lets a change at one point be evaluated against its downstream consequences.</div>
+    </div>
+
+    <p>A supplier delay can therefore be understood not as an isolated procurement event, but as a chain of consequences:</p>
+    <p><strong>Supplier delay → material shortage → production constraint → finished-goods availability → customer order risk → shipment commitment.</strong></p>
+    <p>Instead of managing each event independently, the enterprise can manage the <strong>chain of consequences.</strong></p>
+
+    <h2 id="ai">AI-driven decision making</h2>
+    <p>AI becomes significantly more valuable when it has access to connected operational context.</p>
+    <p>Instead of asking, “What does the data say?”, enterprise AI can begin answering:</p>
+    <div class="pullquote">What should we do next?</div>
+    <p>Potential decisions include:</p>
+    <ul>
+      <li>Reallocate inventory</li>
+      <li>Change fulfilment location</li>
+      <li>Prioritise an order</li>
+      <li>Expedite a shipment</li>
+      <li>Trigger replenishment</li>
+      <li>Escalate a supplier</li>
+      <li>Adjust a workflow</li>
+      <li>Initiate an approval</li>
+      <li>Recommend production changes</li>
+      <li>Rebalance supply against demand</li>
+    </ul>
+    <p>The goal is not AI for the sake of AI. The goal is <strong>faster and better operational decisions.</strong></p>
+
+    <h2 id="exceptions">Exception-based operations</h2>
+    <p>Autonomous supply chains do not require people to monitor everything. They require people to manage what matters.</p>
+    <p>Instead of planners constantly checking inventory, orders, suppliers, shipments, production and warehouses, the system continuously monitors the operating environment.</p>
+    <div class="callout">
+      <div class="callout-title">The operating loop</div>
+      <strong>Monitor → Detect → Assess impact → Recommend action → Execute → Verify</strong>
+      <p style="margin:12px 0 0;font-size:14px">When everything is within acceptable parameters, no action is required. When something deviates, the right people and workflows are activated.</p>
+    </div>
+    <p>This allows teams to move from <strong>transaction monitoring to exception management.</strong></p>
+
+    <h2 id="governance">Human-in-the-loop governance</h2>
+    <p>Autonomous does not mean uncontrolled. Enterprise supply chains operate under financial controls, customer commitments, procurement policies, compliance requirements, inventory policies, approval thresholds and contractual obligations.</p>
+    <p>That means autonomy should be progressive and policy-driven.</p>
+
+    <div class="levels">
+      <div class="level"><div class="level-no">Level 1</div><h3>Assist</h3><p>AI identifies the issue. Human decides.</p></div>
+      <div class="level"><div class="level-no">Level 2</div><h3>Recommend</h3><p>AI analyses the situation and recommends an action. Human approves.</p></div>
+      <div class="level"><div class="level-no">Level 3</div><h3>Execute</h3><p>AI executes predefined actions within approved policies. Human supervises.</p></div>
+      <div class="level"><div class="level-no">Level 4</div><h3>Autonomous</h3><p>AI manages defined decisions within governance boundaries. Human intervenes when thresholds are exceeded.</p></div>
+    </div>
+
+    <h2 id="architecture">The new enterprise supply-chain architecture</h2>
+    <p>The emerging architecture sits above the systems enterprises already rely on.</p>
+
+    <div class="arch">
+      <div class="arch-row"><div class="arch-box">ERP</div><div class="arch-box">WMS</div><div class="arch-box">MES</div><div class="arch-box">TMS</div><div class="arch-box">Procurement</div><div class="arch-box">OMS</div></div>
+      <div class="arch-arrow" style="text-align:center;margin:14px 0">↓</div>
+      <div class="arch-row"><div class="arch-box">Unified Operational Data</div><div class="arch-box">Events</div><div class="arch-box">Transactions</div><div class="arch-box">Inventory</div><div class="arch-box">Orders</div></div>
+      <div class="arch-arrow" style="text-align:center;margin:14px 0">↓</div>
+      <div class="arch-row"><div class="arch-box">AI</div><div class="arch-box">Prediction</div><div class="arch-box">Risk</div><div class="arch-box">Optimisation</div></div>
+      <div class="arch-arrow" style="text-align:center;margin:14px 0">↓</div>
+      <div class="arch-row"><div class="arch-box">Orchestration</div><div class="arch-box">Rules</div><div class="arch-box">Workflows</div><div class="arch-box">Decisions</div><div class="arch-box">Approvals</div><div class="arch-box">Agents</div></div>
+      <div class="arch-arrow" style="text-align:center;margin:14px 0">↓</div>
+      <div class="arch-row"><div class="arch-box">Inventory</div><div class="arch-box">Procurement</div><div class="arch-box">Warehouse</div><div class="arch-box">Production</div><div class="arch-box">Logistics</div><div class="arch-box">Orders</div></div>
+      <div class="arch-note">Systems of record remain essential. The intelligence and orchestration layer connects them into a system of action.</div>
+    </div>
+
+    <h2 id="stackorigin">Where StackOrigin fits</h2>
+    <p>StackOrigin is designed as the <strong>operating intelligence layer for the modern enterprise supply chain.</strong></p>
+    <p>Rather than replacing the enterprise systems that already run the business, StackOrigin connects operational data, intelligence, workflows and execution across the supply chain.</p>
+    <p>Its platform brings together planning, AI intelligence, orchestration, warehouse execution and real-time visibility so that enterprises can progressively move from:</p>
+
+    <div class="callout">
+      <strong>Disconnected → Connected</strong><br>
+      <strong>Visible → Intelligent</strong><br>
+      <strong>Reactive → Predictive</strong><br>
+      <strong>Manual → Orchestrated</strong><br>
+      <strong>Orchestrated → Autonomous</strong>
+    </div>
+
+    <h2>The future: managing decisions, not dashboards</h2>
+    <p>The most significant change will not be that enterprises stop using ERP, WMS, TMS or MES. They will continue to be the systems that run core processes.</p>
+    <p>The change will happen above them.</p>
+    <p>An intelligence and orchestration layer will continuously understand what is happening across the enterprise, identify what matters, determine what should happen next and coordinate execution.</p>
+    <p>The supply-chain leader of the future will spend less time asking:</p>
+    <div class="pullquote">“What happened?”</div>
+    <p>and more time asking:</p>
+    <div class="pullquote">“What decisions matter now?”</div>
+
+    <div class="cta">
+      <h2>Build the next operating model for your supply chain.</h2>
+      <p>Connect planning, intelligence, execution and visibility through one enterprise supply-chain intelligence platform.</p>
+      <a class="btn" href="https://stackorigin.tech/">Talk to StackOrigin →</a>
+    </div>
+  </article>
+</section>
+</main>
+
+
+<section class="demo-form-section" id="book-demo">
+  <div class="demo-card">
+    <h2>Book your demo</h2>
+    <p class="demo-sub">30 minutes • No obligation • Available this week</p>
+    <div class="demo-grid" id="demoFormFields">
+      <div><label>First name *</label><input id="demoFirstName" placeholder="Alex" type="text"></div>
+      <div><label>Last name</label><input id="demoLastName" placeholder="Morgan" type="text"></div>
+      <div class="full"><label>Work email *</label><input id="demoEmail" placeholder="alex@company.com" type="email"></div>
+      <div class="full">
+        <label>Phone number *</label>
+        <div class="phone">
+          <select id="demoPhoneCode"><option>🇺🇸 +1</option><option>🇮🇳 +91</option></select>
+          <input id="demoPhone" placeholder="800 123 4567" type="tel">
+        </div>
+      </div>
+      <div class="full"><label>Company name *</label><input id="demoCompany" placeholder="Acme Logistics" type="text"></div>
+      <div class="full"><label>City *</label><input id="demoCity" placeholder="Dubai" type="text"></div>
+      <div><label>Your role</label>
+        <select id="demoRole"><option value="">Select role</option><option>CEO</option><option>Operations</option><option>Supply Chain</option><option>Warehouse Manager</option></select>
+      </div>
+      <div><label>Industry *</label>
+        <select id="demoIndustry"><option value="">Select industry</option><option>Manufacturing</option><option>Automotive</option><option>FMCG</option><option>Retail</option></select>
+      </div>
+      <div class="full"><button class="demo-btn" type="button" onclick="submitDemoForm()">Book my demo →</button></div>
+    </div>
+    <div id="demoSuccess" style="display:none;text-align:center;padding:40px 20px">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <div style="font-size:24px;font-weight:800;color:#0D1B3E;margin-bottom:10px">Demo request sent!</div>
+      <div style="color:#5A6E8C;font-size:15px;line-height:1.6">Your request has been delivered to our team.<br>We'll confirm your slot shortly.</div>
+    </div>
+    <div class="demo-note">By submitting this form you agree to our Privacy Policy.</div>
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  const menu=document.querySelector('.menu');
+  const open=menu.style.display==='flex';
+  menu.style.display=open?'none':'flex';
+  if(!open){
+    menu.style.position='absolute';
+    menu.style.top='68px';
+    menu.style.left='0';
+    menu.style.right='0';
+    menu.style.padding='18px 24px';
+    menu.style.background='#fff';
+    menu.style.flexDirection='column';
+    menu.style.alignItems='stretch';
+    menu.style.borderBottom='1px solid #e7eaf0';
+  }
+}
+</script>
+<script>
+function submitDemoForm() {
+  var firstName = document.getElementById('demoFirstName').value.trim();
+  var email = document.getElementById('demoEmail').value.trim();
+  var phone = document.getElementById('demoPhone').value.trim();
+  var company = document.getElementById('demoCompany').value.trim();
+  var city = document.getElementById('demoCity').value.trim();
+  if (!firstName || !email || !phone || !company || !city) {
+    ['demoFirstName','demoEmail','demoPhone','demoCompany','demoCity'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = '#ef4444';
+        el.addEventListener('input', function(){ el.style.borderColor = ''; }, { once: true });
+      }
+    });
+    return;
+  }
+  var lastName = document.getElementById('demoLastName').value.trim();
+  var phoneCode = document.getElementById('demoPhoneCode').value;
+  var role = document.getElementById('demoRole').value;
+  var industry = document.getElementById('demoIndustry').value;
+  var subject = encodeURIComponent('Demo Request — ' + company);
+  var body = encodeURIComponent(
+    'Name: ' + firstName + (lastName ? ' ' + lastName : '') + '\n' +
+    'Email: ' + email + '\n' +
+    'Phone: ' + phoneCode + ' ' + phone + '\n' +
+    'Company: ' + company + '\n' +
+    'City: ' + city + '\n' +
+    (role ? 'Role: ' + role + '\n' : '') +
+    (industry ? 'Industry: ' + industry + '\n' : '')
+  );
+  // ── EMAIL DELIVERY ── submissions are emailed via FormSubmit.
+  // To change the receiving inbox, edit ONLY this line:
+  var RECEIVING_EMAIL = 'admin@stackorigin.tech';
+  fetch('https://formsubmit.co/ajax/' + RECEIVING_EMAIL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: decodeURIComponent(subject),
+      _template: 'table',
+      email: email,
+      Details: decodeURIComponent(body)
+    })
+  }).then(function(r){ return r.json(); }).then(function(){
+    document.getElementById('demoFormFields').style.display = 'none';
+    document.getElementById('demoSuccess').style.display = 'block';
+  }).catch(function(){
+    alert('Something went wrong. Please email us directly at ' + RECEIVING_EMAIL);
+  });
+}
+</script>
+<style>
+/* StackOrigin shared footer v2 (self-contained, scoped, collision-proof) */
+.so-footer{background:var(--navy,#0D1B3E);padding:64px 0 32px;text-align:left}
+.so-footer *{box-sizing:border-box}
+.so-footer .sof-inner{max-width:1280px;margin:0 auto;padding:0 32px}
+.so-footer .sof-top{display:grid;grid-template-columns:210px repeat(6,1fr);gap:28px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:32px}
+.so-footer .sof-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.so-footer .sof-ic{width:28px;height:32px;position:relative;flex-shrink:0;display:block}
+.so-footer .sof-layer{position:absolute;border-radius:4px;width:24px;height:8px}
+.so-footer .sof-l1{background:var(--teal,#00C4A0);top:0;left:2px;transform:rotate(-4deg)}
+.so-footer .sof-l2{background:var(--blue,#2563EB);top:10px;left:1px;transform:rotate(-1deg)}
+.so-footer .sof-l3{background:var(--navy-light,#243B6B);top:20px;left:0;border:1px solid rgba(255,255,255,.15)}
+.so-footer .sof-logo-text{font-size:16px;font-weight:700;color:#fff}
+.so-footer .sof-logo-text span{color:var(--teal,#00C4A0)}
+.so-footer .sof-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:20px;max-width:240px}
+.so-footer .sof-socials{display:flex;gap:10px}
+.so-footer .sof-social{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s}
+.so-footer .sof-social svg{display:block}
+.so-footer .sof-social:hover{background:rgba(0,196,160,.2);color:#fff}
+.so-footer .sof-col-title{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.so-footer .sof-links{list-style:none;margin:0;padding:0;display:block}
+.so-footer .sof-links li{display:block;margin-bottom:10px}
+.so-footer .sof-links a{font-size:13px;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+.so-footer .sof-links a:hover{color:var(--teal,#00C4A0)}
+.so-footer .sof-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.so-footer .sof-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.so-footer .sof-legal{display:flex;gap:20px;flex-wrap:wrap}
+.so-footer .sof-legal a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none}
+.so-footer .sof-legal a:hover{color:rgba(255,255,255,.6)}
+@media(max-width:1024px){.so-footer .sof-top{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){.so-footer .sof-top{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="so-footer"><div class="sof-inner">
+<div class="sof-top">
+<div class="sof-brand">
+<div class="sof-logo"><div class="sof-ic"><div class="sof-layer sof-l1"></div><div class="sof-layer sof-l2"></div><div class="sof-layer sof-l3"></div></div><span class="sof-logo-text">Stack<span>Origin</span></span></div>
+<div class="sof-tagline">AI Platform for Enterprise Supply Chains. Unify planning, intelligence, execution, and visibility in one platform.</div>
+<div class="sof-socials">
+<a class="sof-social" href="https://www.linkedin.com/company/stackorigin-technologies/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.2 8h4.6v13H.2V8zm7.5 0h4.4v1.78h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 7V21h-4.6v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.38 1.6-2.38 3.27V21H7.7V8z"/></svg></a>
+<a class="sof-social" href="https://www.instagram.com/stackorigintech/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38C1.36 2.67.95 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.12-1.38.66-.66 1.07-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.12C21.33 1.36 20.66.95 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.4-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
+</div>
+</div>
+<div><div class="sof-col-title">Platform</div><ul class="sof-links"><li><a href="platform.html#overview">Platform Overview</a></li><li><a href="platform.html#architecture">Architecture</a></li><li><a href="platform.html#ai-platform">AI Platform</a></li><li><a href="platform.html#ai-agents">AI Agents</a></li><li><a href="platform.html#security">Security</a></li><li><a href="platform.html#integrations">Integrations</a></li></ul></div>
+<div><div class="sof-col-title">Products</div><ul class="sof-links"><li><a href="stacksense.html">StackSense</a></li><li><a href="stackplan.html">StackPlan</a></li><li><a href="stackflow.html">StackFlow</a></li><li><a href="stackbase.html">StackBase</a></li><li><a href="stacktrack.html">StackTrack</a></li></ul></div>
+<div><div class="sof-col-title">WMS by ERP</div><ul class="sof-links"><li><a href="wms-for-sap-hana.html">WMS for SAP S/4HANA</a></li><li><a href="wms-for-sap-business-one.html">WMS for SAP Business One</a></li><li><a href="wms-for-oracle.html">WMS for Oracle</a></li></ul></div>
+<div><div class="sof-col-title">Industries</div><ul class="sof-links"><li><a href="industry-automotive.html">Automotive</a></li><li><a href="industry-electronics.html">Electronics</a></li><li><a href="industry-fmcg.html">FMCG</a></li><li><a href="industry-pharma.html">Pharma</a></li><li><a href="industry-food.html">Food &amp; Beverage</a></li><li><a href="industry-textile.html">Textile</a></li></ul></div>
+<div><div class="sof-col-title">Resources</div><ul class="sof-links"><li><a href="blogs.html">Blog</a></li><li><a href="blogs.html">Whitepapers</a></li><li><a href="blogs.html">Case Studies</a></li><li><a href="blogs.html">Videos</a></li><li><a href="platform.html#integrations">API Docs</a></li></ul></div>
+<div><div class="sof-col-title">Company</div><ul class="sof-links"><li><a href="company.html#about">About</a></li><li><a href="company.html#leadership">Leadership</a></li><li><a href="company.html#careers">Careers</a></li><li><a href="company.html">Partners</a></li><li><a href="blogs.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div>
+<div class="sof-bottom">
+<div class="sof-copy">© 2025 StackOrigin. All rights reserved.</div>
+<div class="sof-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a><a href="platform.html#security">Security</a></div>
+</div>
+</div></footer>
+</body>
+</html>
